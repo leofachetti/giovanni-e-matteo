@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Giovanni & Matteo • Nosso primeiro aninho!</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<img class="arte" src="convite.webp" alt="Giovanni e Matteo, nosso primeiro aninho! 30 de janeiro de 2027 às 11h no Jardim da Vovó Caramelo.">
+<section>
+<form>
+<h1>Quem vai à festa?</h1>
+<div class="star">★</div>
+<p>Inclua seu nome e o de quem vem com você. Marque a opção para crianças de até 3 anos.</p>
+<fieldset>
+<div id="lista"></div>
+<button type="button" id="mais">＋ Adicionar convidado</button>
+<button class="cta" id="enviar">Confirmar presença</button>
+</fieldset>
+<p role="alert"></p>
+</form>
+<article hidden tabindex="-1">
+<div class="star">★</div><h1>Presença confirmada!</h1>
+<p>Esperamos vocês no dia 30 de janeiro, às 11h!</p>
+<div id="resumo"></div>
+<button id="editar">Alterar confirmação</button>
+</article>
+</section></main>
+<template><div class="linha">
+<input required maxlength="100" placeholder="Nome completo" aria-label="Nome completo" pattern=".*\S.*" title="Informe o nome">
+<label>0 a 3 anos<input type="checkbox" role="switch"></label>
+<button type="button" aria-label="Remover convidado">×</button></div></template>
+<script src="api.js"></script><script src="festa.js"></script></html>
