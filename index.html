@@ -3,17 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Giovanni & Matteo • Nosso primeiro aninho!</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <main>
 <img class="arte" src="convite.webp" alt="Giovanni e Matteo, nosso primeiro aninho! 30 de janeiro de 2027 às 11h no Jardim da Vovó Caramelo.">
 <section>
 <form>
 <h1>Quem vai à festa?</h1>
 <div class="star">★</div>
-<p>Inclua seu nome e o de quem vem com você. Marque a opção para crianças de até 3 anos.</p>
+<p>Inclua seu nome e o de quem vem com você. Para as crianças, informe a idade no dia da festa.</p>
 <fieldset>
 <div id="lista"></div>
-<button type="button" id="mais">＋ Adicionar convidado</button>
+<div class="acoes"><button type="button" id="adulto">Adicionar adulto</button>
+<button type="button" id="crianca">Adicionar criança</button></div>
 <button class="cta" id="enviar">Confirmar presença</button>
 </fieldset>
 <p role="alert"></p>
@@ -27,6 +28,6 @@
 </section></main>
 <template><div class="linha">
 <input required maxlength="100" placeholder="Nome completo" aria-label="Nome completo" pattern=".*\S.*" title="Informe o nome">
-<label>0 a 3 anos<input type="checkbox" role="switch"></label>
+<select required aria-label="Idade no dia da festa"><option value="">Idade</option></select>
 <button type="button" aria-label="Remover convidado">×</button></div></template>
-<script src="api.js"></script><script src="festa.js"></script></html>
+<script src="api.js"></script><script src="festa.js?v=3"></script></html>

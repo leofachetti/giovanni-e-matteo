@@ -2,21 +2,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self'; connect-src https://huhkdbvwowebkmhqamer.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
-<title>Presenças • Giovanni & Matteo</title><link rel="stylesheet" href="../style.css">
+<title>Presenças • Giovanni & Matteo</title><link rel="stylesheet" href="../style.css?v=3">
 <section class="admin"><small>GIOVANNI & MATTEO • 30 JAN 2027</small>
 <h1>Lista de presença</h1><div class="star">★</div>
 <form method="post"><input type="password" required aria-label="Chave do painel" placeholder="Chave do painel"><button class="cta">Entrar</button></form>
 <p role="alert"></p>
 <div hidden id="painel"><div class="stats"></div>
 <p>O buffet conta apenas quem tem 4 anos ou mais.</p>
-<input type="search" placeholder="Buscar convidado" aria-label="Buscar convidado">
+<div id="idades"></div><input type="search" placeholder="Buscar convidado" aria-label="Buscar convidado">
 <div id="grupos"></div><button id="atualizar">Atualizar lista</button><button id="sair">Sair</button></div>
 </section><script src="../api.js"></script>
 <script>
 let grupos=[];
+function faixa(p){
+ if(p.tipo==='adulto')return 'Adulto';
+ if(p.idade==null)return p.bebe?'0 a 3 anos (idade não informada)':'4 anos ou mais (cadastro antigo)';
+ return p.idade===0?'Menos de 1 ano':p.idade===1?'1 ano':p.idade+' anos';
+}
 function render(){
  const all=grupos.flatMap(g=>g.pessoas), kids=all.filter(p=>p.bebe).length;
  $('.stats').innerHTML='<div><b>'+all.length+'</b>Presentes</div><div><b>'+kids+'</b>0 a 3 anos</div><div><b>'+(all.length-kids)+'</b>Buffet</div>';
+ const children=all.filter(p=>p.tipo==='crianca'||p.bebe);
+ const ages=new Map();
+ for(const child of children)ages.set(child.idade,(ages.get(child.idade)||0)+1);
+ const summary=Array.from(ages).sort(([a],[b])=>(a??99)-(b??99))
+  .map(([idade,n])=>faixa({idade,bebe:true})+': '+n);
+ $('#idades').textContent='Lembrancinhas • '+children.length+(summary.length?' — '+summary.join(' · '):'');
  const query=$('[type=search]').value.toLowerCase().trim();
  const list=$('#grupos');
  list.replaceChildren();
@@ -29,7 +40,7 @@ function render(){
   box.append(date);
   for(const p of g.pessoas){
    const row=document.createElement('div');
-   row.textContent=p.nome+(p.bebe?' • 0 a 3 anos':'');
+   row.textContent=p.nome+' • '+faixa(p);
    box.append(row);
   }
   list.append(box);
@@ -67,7 +78,7 @@ async function clearSession(){
  const old=id;
  grupos=[];device=null;id=null;
  $('#painel').hidden=true; $('form').hidden=false;
- $('#grupos').replaceChildren();$('.stats').replaceChildren();
+ $('#idades').textContent='';$('#grupos').replaceChildren();$('.stats').replaceChildren();
  $('[type=search]').value='';
  try{
   if(localStorage.getItem(storage)===old)localStorage.removeItem(storage);

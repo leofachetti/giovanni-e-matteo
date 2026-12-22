@@ -2,31 +2,43 @@ const lista=$('#lista'), form=$('form'), ok=$('article');
 let saved;
 try {saved=JSON.parse(localStorage.getItem('gm2027'))} catch {}
 const grupo=saved?.grupo || crypto.randomUUID();
-function add({nome='',bebe=false}={}){
+const actions=document.querySelectorAll('.acoes button');
+function limits(){
+ for(const button of actions)button.disabled=lista.children.length>=50;
+}
+function add({nome='',bebe=false,tipo=bebe?'crianca':'adulto',idade}={}){
  const row=$('template').content.firstElementChild.cloneNode(true);
- const input=row.querySelector('input');
+ const input=row.querySelector('input'), select=row.querySelector('select');
  input.value=nome;
- row.querySelector('[type=checkbox]').checked=bebe;
- row.querySelector('button').onclick=()=>{row.remove(); $('#mais').disabled=false};
+ input.placeholder=tipo==='crianca'?'Nome da criança':'Nome do adulto';
+ input.setAttribute('aria-label',input.placeholder);
+ if(tipo==='crianca'){
+  for(let age=0;age<=17;age++)select.add(new Option(age===0?'< 1 ano':age===1?'1 ano':age+' anos',age));
+  select.value=idade??'';
+ }else select.remove();
+ row.querySelector('button').onclick=()=>{row.remove();limits()};
  lista.append(row);
- $('#mais').disabled=lista.children.length>=50;
+ limits();
  return input;
 }
 function done(pessoas){
  form.hidden=true; ok.hidden=false;
  $('#resumo').replaceChildren(...pessoas.map(p=>{
   const el=document.createElement('div');
-  el.textContent=p.nome+(p.bebe?' · 0 a 3 anos':'');
+  el.textContent=p.nome+(p.tipo==='crianca'?' · '+(p.idade===0?'Menos de 1 ano':p.idade===1?'1 ano':p.idade+' anos'):p.bebe?' · 0 a 3 anos':'');
   return el;
  }));
  ok.focus();
 }
 if(saved?.pessoas){saved.pessoas.forEach(add);done(saved.pessoas)}else add();
 $('#editar').onclick=()=>{form.hidden=false;ok.hidden=true;$('#enviar').textContent='Salvar alterações'};
-$('#mais').onclick=()=>add().focus();
+for(const button of actions)button.onclick=()=>add({tipo:button.id}).focus();
 form.onsubmit=async e=>{
  e.preventDefault();
- const pessoas=Array.from(lista.children,row=>({nome:row.querySelector('input').value.trim(),bebe:row.querySelector('[type=checkbox]').checked}));
+ const pessoas=Array.from(lista.children,row=>{
+  const nome=row.querySelector('input').value.trim(), age=row.querySelector('select');
+  return age?{nome,tipo:'crianca',idade:Number(age.value)}:{nome,tipo:'adulto'};
+ });
  const data={grupo,pessoas};
  $('fieldset').disabled=true;
  $('[role=alert]').textContent='Enviando…';

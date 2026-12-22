@@ -7,15 +7,26 @@ with sync_playwright() as p:
   data=[]
   def respond(r):
    if r.request.url.endswith('/confirmar'):
-    data.append(r.request.post_data_json)
+    group=r.request.post_data_json
+    assert 'idade' not in group['pessoas'][0]
+    for x in group['pessoas']:x['bebe']=x.get('idade',99)<4
+    data.append(group)
     r.fulfill(json=True)
    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
   t.fill('input:first-child','Maria')
-  t.click('#mais')
+  t.click('#adulto')
+  assert t.locator('select').count()==0
+  t.locator('.linha button').last.click()
+  t.click('#crianca')
   t.locator('.linha > input').last.fill('Pedro')
-  t.locator('label').last.click()
+  t.click('#enviar')
+  assert not data
+  t.select_option('select','0')
+  t.click('#crianca')
+  t.locator('.linha > input').last.fill('Ana')
+  t.locator('select').last.select_option('4')
   if w==390:t.screenshot(path='/tmp/m.png',full_page=True)
   assert t.evaluate('document.body.scrollWidth')<=w
   t.click('#enviar')
@@ -27,5 +38,6 @@ with sync_playwright() as p:
   t.fill('input[type=password]','fake')
   t.click('.cta')
   t.wait_for_selector('.stats b')
-  assert t.locator('b').all_text_contents()==['2','1','1']
+  assert t.locator('b').all_text_contents()==['3','1','2']
+  assert 'Menos de 1 ano: 1' in t.inner_text('#idades') and '4 anos: 1' in t.inner_text('#idades')
   print(w,'OK')
