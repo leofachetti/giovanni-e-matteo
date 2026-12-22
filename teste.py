@@ -5,6 +5,7 @@ with sync_playwright() as p:
   t=b.new_page(viewport={'width':w,'height':850})
   t.set_default_timeout(2500)
   data=[]
+  removals=[]
   def respond(r):
    if r.request.url.endswith('/confirmar'):
     group=r.request.post_data_json
@@ -12,6 +13,10 @@ with sync_playwright() as p:
     for x in group['pessoas']:x['bebe']=x.get('idade',99)<4
     data.append(group)
     r.fulfill(json=True)
+   elif r.request.url.endswith('/remover_presenca'):
+    removals.append(r.request.post_data_json)
+    if len(removals)==1:r.fulfill(status=503)
+    else:r.fulfill(json=True)
    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
@@ -47,6 +52,19 @@ with sync_playwright() as p:
   t.click('#enviar')
   t.wait_for_selector('#editar')
   assert data[0]==data[1]
+  t.click('#remover')
+  t.click('#manter')
+  assert not removals
+  t.click('#remover')
+  t.click('#excluir')
+  t.wait_for_selector('#falha')
+  assert t.evaluate("localStorage.getItem('gm2027')") is not None
+  t.click('#excluir')
+  t.wait_for_selector('#removida')
+  assert removals==[{'grupo':data[0]['grupo']}]*2
+  assert t.evaluate("localStorage.getItem('gm2027')") is None
+  t.reload()
+  assert t.is_visible('form') and t.locator('.linha').count()==1
   t.goto('http://localhost:8091/admin/')
   t.fill('input[type=password]','fake')
   t.click('.cta')

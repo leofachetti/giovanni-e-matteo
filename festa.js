@@ -1,7 +1,7 @@
 const lista=$('#lista'), form=$('form'), ok=$('article');
 let saved;
 try {saved=JSON.parse(localStorage.getItem('gm2027'))} catch {}
-const grupo=saved?.grupo || crypto.randomUUID();
+let grupo=saved?.grupo || crypto.randomUUID();
 const actions=document.querySelectorAll('.acoes button');
 function limits(){
  for(const button of actions)button.disabled=lista.children.length>=50;
@@ -23,6 +23,7 @@ function add({nome='',bebe=false,tipo=bebe?'crianca':'adulto',idade}={}){
 }
 const evento=$('#evento');
 function done(pessoas){
+ $('#removida').hidden=true;
  $('#sucesso').after(evento);
  form.hidden=true; ok.hidden=false;
  $('details').open=false;
@@ -57,3 +58,47 @@ form.onsubmit=async e=>{
  }catch{$('[role=alert]').textContent='Não foi possível verificar o envio. Confira a conexão e tente novamente.'}
  finally{$('fieldset').disabled=false}
 };
+
+const dialog=$('#cancelamento'), removeButton=$('#excluir');
+$('#remover').onclick=()=>{
+ const n=$('#resumo').childElementCount;
+ $('#aviso').textContent=n===1?'Seu nome será retirado da lista da festa.':
+  'Os '+n+' convidados desta confirmação serão retirados da lista. Para retirar só uma pessoa, use “Alterar confirmação”.';
+ $('#falha').textContent='';
+ dialog.showModal();
+};
+$('#manter').onclick=()=>dialog.close();
+dialog.oncancel=e=>{if(removeButton.disabled)e.preventDefault()};
+removeButton.onclick=async()=>{
+ if(removeButton.disabled)return;
+ removeButton.disabled=$('#manter').disabled=true;
+ removeButton.textContent='Removendo…';
+ $('#falha').textContent='';
+ try{
+  if(await rpc('remover_presenca',{grupo})!==true)throw Error();
+ }catch{
+  $('#falha').textContent='Não foi possível verificar a remoção. Confira sua conexão e tente novamente.';
+  return;
+ }finally{
+  removeButton.disabled=$('#manter').disabled=false;
+  removeButton.textContent='Sim, remover presença';
+ }
+ try{
+  if(JSON.parse(localStorage.getItem('gm2027'))?.grupo===grupo)localStorage.removeItem('gm2027');
+ }catch{}
+ dialog.close();
+ grupo=crypto.randomUUID();
+ saved=null;
+ lista.replaceChildren();
+ add();
+ $('#resumo').replaceChildren();
+ form.prepend(evento);
+ ok.hidden=true;
+ form.hidden=false;
+ $('#enviar').textContent='Confirmar presença';
+ $('#removida').hidden=false;
+ $('#removida').focus();
+};
+window.addEventListener('storage',e=>{
+ if(e.key==='gm2027' && e.newValue===null && ok.hidden===false)location.reload();
+});
