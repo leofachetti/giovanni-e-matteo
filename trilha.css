@@ -38,3 +38,15 @@ svg{width:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:
 .etapa::after{content:'★';color:#f7b531;position:absolute;right:8%;top:54%;font-size:clamp(16px,5vw,27px);transform:rotate(14deg)}
 .etapa:nth-child(even)::after{right:auto;left:8%;top:70%}
 @media(max-height:420px){section{padding:10px 14px}h1{font-size:20px}p{margin:2px 0 5px;font-size:15px}}
+
+
+main[hidden]{display:none}
+#acesso{width:min(92vw,440px);text-align:center;padding:34px 22px 24px;background:#fff5e5;border:1px solid #d78b56;outline:1px dashed #d78b56;outline-offset:-8px;border-radius:22px;box-shadow:0 12px 50px #5e421c22}
+#acesso small{font:bold 12px system-ui;letter-spacing:.15em}
+#acesso h1{font-style:italic;margin-top:10px}
+.estrela{font-size:22px;color:#c04b22;margin:10px auto 18px}
+.estrela:before,.estrela:after{content:"";display:inline-block;width:48px;border-top:2px solid;vertical-align:middle;margin:0 10px}
+#acesso input,.cta{display:block;width:100%;min-height:50px;padding:12px;border-radius:12px;font:16px system-ui;border:1px solid #b6a889;color:inherit;background:#fffdf8}
+#acesso .cta{background:#064955;color:white;font-weight:bold;margin:12px 0;border:none}
+#acesso p{font:15px/1.4 system-ui;color:#942f14;margin:10px 0}
+#sair{display:block;margin:4px auto -8px;padding:10px 22px;min-height:44px;border:none;background:none;font:bold 15px system-ui;text-decoration:underline;text-underline-offset:4px}

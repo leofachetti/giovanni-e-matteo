@@ -5,11 +5,21 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fcf1dd">
 <title>Giovanni & Matteo • Trilha de aniversários</title>
-<link rel="stylesheet" href="trilha.css?v=18">
+<link rel="stylesheet" href="trilha.css?v=19">
 </head><body>
-<main aria-label="Trilha de aniversários de Giovanni e Matteo">
+<div id="acesso">
+<small>GIOVANNI &amp; MATTEO</small>
+<h1>Trilha de aniversários</h1>
+<div class="estrela" aria-hidden="true">★</div>
+<form hidden method="post">
+<input type="password" autocomplete="current-password" required aria-label="Chave do painel" placeholder="Chave do painel">
+<button class="cta">Entrar</button>
+</form>
+<p role="alert"></p>
+</div>
+<main id="painel" hidden aria-label="Trilha de aniversários de Giovanni e Matteo">
 <div class="album"><div class="mapa">
-<img src="trilha.webp" alt="Giovanni & Matteo • Trilha de aniversários" width="941" height="1672">
+<img data-src="trilha.webp" alt="Giovanni & Matteo • Trilha de aniversários" width="941" height="1672">
 <button aria-pressed="true" aria-controls="bilhete" aria-label="1 ano, Astronautas"></button>
 <button aria-pressed="false" aria-controls="bilhete" aria-label="2 anos"></button>
 <button aria-pressed="false" aria-controls="bilhete" aria-label="3 anos"></button>
@@ -24,5 +34,9 @@
 <a href="./admin/?idade=1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21a8 8 0 0 1 16 0ZM16 3a4 4 0 0 1 0 8m2 3q5 1 5 7h-3"/></svg>Convidados</a>
 </nav>
 <button id="voltar" hidden>Voltar para 1 ano</button>
+<button id="sair">Sair</button>
 </section></main>
-<script src="trilha.js?v=18"></script></body></html>
+<script src="api.js"></script>
+<script src="trilha.js?v=19"></script>
+<script src="acesso.js?v=1"></script></body></html>
+

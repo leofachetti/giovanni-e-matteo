@@ -42,3 +42,14 @@ function selecionar(i){
 }
 casas.forEach((c,i)=>c.onclick=()=>selecionar(i));
 voltar.onclick=()=>{selecionar(0);casas[0].focus();window.scrollTo(0,0)};
+
+
+function aoEntrar(){
+ const arte=$('.mapa img');
+ arte.src=arte.dataset.src;
+ $('#acesso').hidden=true;
+}
+function aoSair(){
+ $('#acesso').hidden=false;
+ selecionar(0);
+}

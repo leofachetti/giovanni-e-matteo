@@ -2,9 +2,10 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
  for w in [320,360,390,1366]:
-  t=b.new_page(viewport={'width':w,'height':850})
+  t=b.new_context(viewport={'width':w,'height':850}).new_page()
   t.set_default_timeout(2500)
   data=[]
+  acessos=[]
   removals=[]
   def respond(r):
    if r.request.url.endswith('/confirmar'):
@@ -17,18 +18,34 @@ with sync_playwright() as p:
     removals.append(r.request.post_data_json)
     if len(removals)==1:r.fulfill(status=503)
     else:r.fulfill(json=True)
-   else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
+   else:
+    acao=r.request.post_data_json['acao']
+    acessos.append(acao)
+    assert 'chave-teste' not in r.request.post_data
+    if len(acessos)==1:r.fulfill(body='null',content_type='application/json')
+    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')] if data else [])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
+  assert not t.is_visible('#painel')
+  t.fill('input[type=password]','errada')
+  t.click('.cta')
+  t.wait_for_selector('text=Acesso inválido',state='visible')
+  assert not t.is_visible('#painel')
+  t.fill('input[type=password]','chave-teste')
+  t.click('.cta')
+  t.wait_for_selector('#painel')
+  t.reload()
+  t.wait_for_selector('#painel')
+  assert acessos==['entrar','entrar','ler']
   assert t.locator('.album button').count()==18
   for idade in range(2,19):
    casa=t.locator('.album button').nth(idade-1)
    casa.evaluate('el=>el.scrollIntoView({block:"center"})')
    casa.click()
-   assert t.inner_text('h1')==f'{idade} anos'
+   assert t.inner_text('#bilhete h1')==f'{idade} anos'
    assert str(2026+idade) in t.inner_text('#bilhete p')
    assert not t.is_visible('nav')
-  assert t.inner_text('h1')=='18 anos' and '2044' in t.inner_text('#bilhete p')
+  assert t.inner_text('#bilhete h1')=='18 anos' and '2044' in t.inner_text('#bilhete p')
   assert not t.is_visible('nav')
   t.click('#voltar')
   t.click('nav a:first-child')
@@ -79,10 +96,34 @@ with sync_playwright() as p:
   t.reload()
   assert t.is_visible('form') and t.locator('.linha').count()==1
   t.goto('http://localhost:8091/admin/')
-  t.fill('input[type=password]','fake')
-  t.click('.cta')
+  t.wait_for_selector('#painel')
+  assert acessos[-1]=='ler'
   t.wait_for_selector('.stats b')
   assert t.locator('b').all_text_contents()==['3','1','2']
   assert 'Menos de 1 ano: 1' in t.inner_text('#idades') and '4 anos: 1' in t.inner_text('#idades')
+  t.click('#sair')
+  t.wait_for_selector('form')
+  t.fill('input[type=password]','chave-teste')
+  t.click('.cta')
+  t.wait_for_selector('#painel')
+  t.click('a[href="../"]')
+  t.wait_for_selector('#painel')
+  assert acessos[-1]=='ler'
+  aba=t.context.new_page()
+  aba.set_default_timeout(3500)
+  aba.route('**/rpc/*',respond)
+  aba.goto('http://localhost:8091/admin/')
+  aba.wait_for_selector('#painel')
+  t.click('#sair')
+  t.wait_for_selector('form')
+  aba.wait_for_selector('form')
+  assert not aba.is_visible('#painel')
+  aba.close()
+  t.reload()
+  t.wait_for_selector('form')
+  assert not t.is_visible('#painel') and acessos[-1]=='sair'
+  t.goto('http://localhost:8091/1-ano/')
+  assert t.is_visible('form #evento')
   print(w,'OK')
+
 
