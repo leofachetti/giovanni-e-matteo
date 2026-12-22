@@ -21,11 +21,12 @@ figuras.forEach((figura,i)=>{
  const linha=i===0?'M336 0 C365 45 170 6 120 55':i%2?'M180 0 Q280 4 240 56':'M180 0 Q80 4 120 56';
  const fim=i===figuras.length-1?'':i%2?' Q150 78 180 112':' Q210 78 180 112';
  const cor=['#e88756','#60a79b','#74a2c3','#eab13f'][i%4];
- futuro.insertAdjacentHTML('beforeend',`<div class="etapa" style="--cor:${cor}">
+ futuro.insertAdjacentHTML('beforeend',`<div class="etapa">
    <svg aria-hidden="true" viewBox="0 0 360 112"><path d="${linha+fim}"/></svg>
    <svg class="figura" aria-hidden="true" viewBox="0 0 80 80">${figura}</svg>
    <button aria-controls="bilhete" aria-pressed="false">${idade} anos</button>
  </div>`);
+ futuro.lastElementChild.style.setProperty("--cor",cor);
 });
 const casas=[...document.querySelectorAll('.album button')];
 const ticket=document.querySelector('#bilhete');
@@ -44,12 +45,3 @@ casas.forEach((c,i)=>c.onclick=()=>selecionar(i));
 voltar.onclick=()=>{selecionar(0);casas[0].focus();window.scrollTo(0,0)};
 
 
-function aoEntrar(){
- const arte=$('.mapa img');
- arte.src=arte.dataset.src;
- $('#acesso').hidden=true;
-}
-function aoSair(){
- $('#acesso').hidden=false;
- selecionar(0);
-}

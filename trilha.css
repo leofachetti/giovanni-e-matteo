@@ -50,3 +50,20 @@ main[hidden]{display:none}
 #acesso .cta{background:#064955;color:white;font-weight:bold;margin:12px 0;border:none}
 #acesso p{font:15px/1.4 system-ui;color:#942f14;margin:10px 0}
 #sair{display:block;margin:4px auto -8px;padding:10px 22px;min-height:44px;border:none;background:none;font:bold 15px system-ui;text-decoration:underline;text-underline-offset:4px}
+
+#painel:not([hidden]){display:grid;place-items:center;width:100%;grid-template-columns:100%}
+#lista{width:min(100%,520px);padding:10px clamp(14px,4vw,26px) 18px;background:#fff7e8;border-radius:22px;text-align:center;color:#102d50;font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;box-shadow:0 12px 50px #5e421c22}
+#retorno{display:flex;width:fit-content;gap:8px;min-height:46px;margin:0 0 16px;padding:0 12px;border-radius:12px;background:#f9e9ce;color:#074854;font:650 16px system-ui}
+#retorno span{font-size:23px}
+#lista small{display:block;color:#58627a;font-size:13px}
+#lista h1{font:italic bold clamp(28px,8vw,39px)/1.1 Georgia,serif;margin:8px 0}
+#lista p{font-size:14px;margin:8px auto}
+#lista .stats{display:flex;justify-content:space-around;background:#ffe9c7;border-radius:15px;padding:12px 2px;font-size:13px}
+.stats b{display:block;font-size:26px}
+#idades{margin:14px auto;line-height:1.75;background:#fffdf9;border-radius:12px;font-size:14px;padding:8px}
+#lista input{font:inherit;width:100%;border:1px solid #b5ac9f;background:#fffdf9;border-radius:11px;padding:10px;min-height:46px;color:inherit}
+#grupos{margin-top:8px}
+.group{text-align:left;border-bottom:1px solid #dabf99;padding:14px 0}
+#lista button{display:block;width:100%;min-height:46px;background:none;border:0;font:650 16px system-ui;text-decoration:underline;text-underline-offset:4px}
+#lista #avisoLista:empty{margin:0}
+#avisoLista{color:#922e10}

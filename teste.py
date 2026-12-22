@@ -48,6 +48,33 @@ with sync_playwright() as p:
   assert t.inner_text('#bilhete h1')=='18 anos' and '2044' in t.inner_text('#bilhete p')
   assert not t.is_visible('nav')
   t.click('#voltar')
+  t.evaluate("window.scrollTo(0,120); window.mesmoDocumento=true")
+  t.click('#abrirLista')
+  t.wait_for_selector('#lista')
+  assert t.url.endswith('/admin/?idade=1')
+  assert t.locator('#retorno').bounding_box()['height']>=44
+  assert t.locator('#retorno').evaluate('el=>el.getBoundingClientRect().bottom<=el.nextElementSibling.getBoundingClientRect().top')
+  assert t.evaluate('document.body.scrollWidth')<=w
+  t.go_back()
+  t.wait_for_selector('#trilha')
+  assert t.evaluate('window.scrollY')==120
+  t.go_forward()
+  t.wait_for_selector('#lista')
+  t.click('#retorno')
+  t.wait_for_selector('#trilha')
+  assert t.evaluate('window.mesmoDocumento') and len(acessos)==3
+  pendentes=[]
+  t.route('**/rpc/painel',lambda r:pendentes.append(r),times=1)
+  t.evaluate('atualizado=Date.now()-31000')
+  with t.expect_request('**/rpc/painel'):
+   t.click('#abrirLista')
+  t.wait_for_selector('#lista')
+  t.click('#retorno')
+  t.wait_for_selector('#trilha')
+  assert t.is_enabled('#voltar')
+  pendentes[0].fulfill(json=[])
+  t.wait_for_selector('#sair:enabled')
+  assert t.is_visible('#trilha')
   t.click('nav a:first-child')
   assert t.url.endswith('/1-ano/')
   assert t.is_visible('form #evento') and t.locator('#evento .rotas a').count()==2
@@ -101,14 +128,20 @@ with sync_playwright() as p:
   t.wait_for_selector('.stats b')
   assert t.locator('b').all_text_contents()==['3','1','2']
   assert 'Menos de 1 ano: 1' in t.inner_text('#idades') and '4 anos: 1' in t.inner_text('#idades')
-  t.click('#sair')
+  t.click('#sairLista')
   t.wait_for_selector('form')
   t.fill('input[type=password]','chave-teste')
   t.click('.cta')
   t.wait_for_selector('#painel')
-  t.click('a[href="../"]')
-  t.wait_for_selector('#painel')
+  t.click('#retorno')
+  t.wait_for_selector('#trilha')
+  assert acessos[-1]=='entrar'
+  t.click('#abrirLista')
+  t.click('#atualizar')
+  t.wait_for_selector('#atualizar:enabled')
   assert acessos[-1]=='ler'
+  t.click('#retorno')
+  t.wait_for_selector('#trilha')
   aba=t.context.new_page()
   aba.set_default_timeout(3500)
   aba.route('**/rpc/*',respond)
@@ -125,5 +158,6 @@ with sync_playwright() as p:
   t.goto('http://localhost:8091/1-ano/')
   assert t.is_visible('form #evento')
   print(w,'OK')
+
 
 

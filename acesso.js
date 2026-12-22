@@ -24,7 +24,7 @@ async function request(acao,sessao,key){
  return rpc('painel',{acao,sessao,instante,uso,prova});
 }
 let id,device,busy=false;
-const statusEl=$('[role=alert]');
+const alerta=$('[role=alert]');
 async function clearSession(){
  const old=id;
  device=null;id=null;
@@ -38,8 +38,10 @@ async function clearSession(){
 async function run(mode){
  if(busy)return;
  busy=true;
- document.querySelectorAll('button').forEach(b=>b.disabled=true);
- statusEl.textContent='Consultando…';
+ const statusEl=mode==='ler'?$('#avisoLista'):alerta;
+ const controles=document.querySelectorAll(mode==='ler'?'#atualizar,#sair,#sairLista':'button');
+ controles.forEach(b=>b.disabled=true);
+ statusEl.textContent=mode==='ler'?'Atualizando…':mode==='sair'?'Saindo…':'Consultando…';
  try{
   if(mode==='restore'){
    id=localStorage.getItem(storage);
@@ -67,19 +69,20 @@ async function run(mode){
   }else result=await request('ler',id,device);
   if(!Array.isArray(result)){
    await clearSession();
-   statusEl.textContent='Acesso inválido ou expirado. Confira a chave e a hora do aparelho.';
+   alerta.textContent='Acesso inválido ou expirado. Confira a chave e a hora do aparelho.';
    return;
   }
   aoEntrar(result);$('form').hidden=true;$('#painel').hidden=false;
   statusEl.textContent=warning;
  }catch{
   statusEl.textContent=mode==='sair'?'Não foi possível confirmar a revogação no servidor.':'Falha ao consultar. Confira a conexão e recarregue a página.';
- }finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ }finally{busy=false;controles.forEach(b=>b.disabled=false)}
 }
 $('form').onsubmit=e=>{e.preventDefault();run('entrar')};
 if($('#atualizar'))$('#atualizar').onclick=()=>run('ler');
 
-$('#sair').onclick=()=>run('sair');
+$('#sairLista').onclick=$('#sair').onclick=()=>run('sair');
 window.addEventListener('storage',e=>{if(e.key===storage||e.key===null){$('#painel').hidden=true;location.reload()}});
 window.addEventListener('pageshow',e=>{if(e.persisted){$('#painel').hidden=true;location.reload()}});
 run('restore').finally(()=>{$('form').hidden=!$('#painel').hidden});
+
