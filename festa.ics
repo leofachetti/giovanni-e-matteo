@@ -4,8 +4,10 @@ PRODID:-//Giovanni e Matteo//Festa//PT
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:gemeos-20270130@leofachetti.github.io
-DTSTAMP:20261222T100000Z
+DTSTAMP:20261222T103000Z
 DTSTART:20270130T140000Z
+DTEND:20270130T180000Z
+SEQUENCE:1
 SUMMARY:1º aniversário de Giovanni e Matteo
 LOCATION:No Jardim da Vovó Caramelo — Rua Padre Arthur Somensi\, 72\, S
  ão Paulo - SP
