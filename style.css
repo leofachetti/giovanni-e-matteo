@@ -49,13 +49,13 @@ article h1{font-size:clamp(22px,6.45vw,30px);margin:14px 0 8px;text-wrap:balance
 .onde p{margin:4px auto 10px;color:#46576b}
 .rotas,.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rotas{border-top:1px solid #efdfc6}
-article a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;text-decoration:none;color:inherit;font-weight:650;font-size:clamp(13px,3.6vw,15px)}
+:is(.rotas,.opcoes) a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;text-decoration:none;color:inherit;font-weight:650;font-size:clamp(13px,3.6vw,15px)}
 .rotas a:first-child{color:#a33c07}
 .rotas svg{flex-shrink:0}
 .agenda{display:flex;align-items:center;gap:12px;font:bold 19px Georgia,serif;margin:20px 0 12px}
 .agenda:before,.agenda:after{content:'';flex:1;border-top:1px solid #e4c699}
 .opcoes a{background:#13375b;color:#fff;border-radius:12px;padding:6px}
-article a:hover{text-decoration:underline}
+:is(.rotas,.opcoes) a:hover{text-decoration:underline}
 details{margin:20px auto 4px;border-block:1px solid #e4cfac}
 summary{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:650;cursor:pointer;padding:14px 6px}
 summary::-webkit-details-marker{display:none}
@@ -65,3 +65,5 @@ details[open] summary:after{transform:rotate(225deg);margin-top:7px}
 #resumo span+span{flex-shrink:0;color:#536175}
 #editar{font-size:14px;font-weight:550}
 @media(min-width:880px){header{align-self:center}}
+
+form #evento{padding:8px 4px 0;margin-bottom:22px}

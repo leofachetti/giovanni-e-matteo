@@ -21,7 +21,9 @@ function add({nome='',bebe=false,tipo=bebe?'crianca':'adulto',idade}={}){
  limits();
  return input;
 }
+const evento=$('#evento');
 function done(pessoas){
+ $('#sucesso').after(evento);
  form.hidden=true; ok.hidden=false;
  $('details').open=false;
  $('#total').textContent=pessoas.length===1?'1 convidado confirmado':pessoas.length+' convidados confirmados';
@@ -36,7 +38,7 @@ function done(pessoas){
  ok.focus();
 }
 if(saved?.pessoas){saved.pessoas.forEach(add);done(saved.pessoas)}else add();
-$('#editar').onclick=()=>{form.hidden=false;ok.hidden=true;$('#enviar').textContent='Salvar alterações'};
+$('#editar').onclick=()=>{form.prepend(evento);form.hidden=false;ok.hidden=true;$('#enviar').textContent='Salvar alterações'};
 for(const button of actions)button.onclick=()=>add({tipo:button.id}).focus();
 form.onsubmit=async e=>{
  e.preventDefault();

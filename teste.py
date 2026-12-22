@@ -15,6 +15,8 @@ with sync_playwright() as p:
    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
+  assert t.is_visible('form #evento') and t.locator('#evento .rotas a').count()==2
+  assert not t.is_visible('.opcoes')
   t.fill('input:first-child','Maria')
   t.click('#adulto')
   assert t.locator('select').count()==0
@@ -39,7 +41,9 @@ with sync_playwright() as p:
   t.click('#total')
   assert 'Menos de 1 ano' in t.inner_text('#resumo')
   assert t.evaluate('document.body.scrollWidth')<=w
+  assert t.is_visible('article #evento') and t.locator('#evento').count()==1
   t.click('#editar')
+  assert t.is_visible('form #evento')
   t.click('#enviar')
   t.wait_for_selector('#editar')
   assert data[0]==data[1]
