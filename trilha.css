@@ -9,9 +9,9 @@ button,a{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
 .mapa button:nth-of-type(2){top:45%;left:48%}
 .mapa button:nth-of-type(3){top:63%;left:17%}
 .mapa button:nth-of-type(4){top:80%;left:48%;transform:rotate(4deg)}
-.mapa button[aria-pressed=true]{outline:3px dashed #b54321;outline-offset:4px}
+.album button[aria-pressed=true]{outline:3px dashed #b54321;outline-offset:4px}
 .mapa button:hover{background:#ffbd5122}
-:focus-visible,.mapa button:focus-visible{outline:3px solid #00558a;outline-offset:2px}
+:focus-visible,.album button:focus-visible{outline:3px solid #00558a;outline-offset:2px}
 section{position:sticky;bottom:0;background:#fff3df;border:2px solid #d78b56;outline:1px dashed #d78b56;outline-offset:-8px;border-radius:19px;text-align:center;padding:18px 15px max(18px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px #5c3b1712}
 h1{font-size:clamp(23px,7.1vw,33px);margin:0}
 p{margin:5px 0 13px;font-size:clamp(16px,4.6vw,22px)}
@@ -22,5 +22,19 @@ a{display:flex;align-items:center;justify-content:center;gap:6px}
 a+a{background:#b54424}
 svg{width:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 #voltar{padding-inline:20px}
-@media(min-width:760px) and (min-height:580px){main{width:min(94vw,1060px);display:grid;grid-template-columns:54% 46%;align-items:center;border-radius:24px;overflow:hidden;margin:20px 0;background:#fff5e5}section{position:static;margin:0 6%;padding:30px 16px}a,h1{font-size:clamp(14px,1.75vw,20px)}h1{font-size:clamp(23px,2.75vw,32px)}}
-@media(max-height:480px){section{position:static}}
+@media(min-width:760px) and (min-height:580px){main{width:min(94vw,1060px);display:grid;grid-template-columns:54% 46%;align-items:start;border-radius:24px;margin:20px 0;background:#fff5e5}section{top:calc(50vh - 100px);bottom:auto;margin:0 6%;padding:30px 16px}a,h1{font-size:clamp(14px,1.75vw,20px)}h1{font-size:clamp(23px,2.75vw,32px)}}
+.album{min-width:0;overflow:hidden;border-radius:inherit}
+.album button{scroll-margin-block:12vh 185px}
+.futuro{background:#fff2df url("papel.svg")}
+.etapa{position:relative;aspect-ratio:360/112}
+.etapa>svg:first-child{position:absolute;inset:0;width:100%;height:100%;color:#c45125;stroke-dasharray:5 5;stroke-linecap:round}
+.etapa button{position:absolute;left:18%;top:23%;width:32%;height:55%;border:0;border-radius:6px;color:#064455;font:bold clamp(21px,7.4vw,42px) Georgia,serif;letter-spacing:-.05em;transform:rotate(-5deg);background:#fff9e8 url("papel.svg");filter:drop-shadow(1px 3px 2px #95632955)}
+.etapa button::before{content:"";position:absolute;inset:-3px;border:4px dotted #fffaeb;border-radius:6px}
+.etapa button::after{content:"";position:absolute;width:39%;height:26%;left:30%;top:-16%;transform:rotate(-8deg);background:repeating-linear-gradient(-45deg,#ffffff99 0 3px,transparent 3px 6px),var(--cor);opacity:.85}
+.etapa:nth-child(even) button{left:50%;transform:rotate(4deg)}
+.etapa button:hover{color:#b54424}
+.etapa .figura{position:absolute;fill:none;stroke-linejoin:round;stroke-linecap:round;width:21%;left:55%;top:14%;stroke:#693914;stroke-width:1;stroke-opacity:.38;transform:rotate(8deg);filter:drop-shadow(1px 3px 2px #95632933)}
+.etapa:nth-child(even) .figura{left:24%;transform:rotate(-7deg)}
+.etapa::after{content:'★';color:#f7b531;position:absolute;right:8%;top:54%;font-size:clamp(16px,5vw,27px);transform:rotate(14deg)}
+.etapa:nth-child(even)::after{right:auto;left:8%;top:70%}
+@media(max-height:420px){section{padding:10px 14px}h1{font-size:20px}p{margin:2px 0 5px;font-size:15px}}

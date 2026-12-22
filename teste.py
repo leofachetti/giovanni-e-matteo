@@ -20,8 +20,15 @@ with sync_playwright() as p:
    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
-  assert t.locator('.mapa button').count()==4
-  t.locator('.mapa button').last.click()
+  assert t.locator('.album button').count()==18
+  for idade in range(2,19):
+   casa=t.locator('.album button').nth(idade-1)
+   casa.evaluate('el=>el.scrollIntoView({block:"center"})')
+   casa.click()
+   assert t.inner_text('h1')==f'{idade} anos'
+   assert str(2026+idade) in t.inner_text('#bilhete p')
+   assert not t.is_visible('nav')
+  assert t.inner_text('h1')=='18 anos' and '2044' in t.inner_text('#bilhete p')
   assert not t.is_visible('nav')
   t.click('#voltar')
   t.click('nav a:first-child')
@@ -78,3 +85,4 @@ with sync_playwright() as p:
   assert t.locator('b').all_text_contents()==['3','1','2']
   assert 'Menos de 1 ano: 1' in t.inner_text('#idades') and '4 anos: 1' in t.inner_text('#idades')
   print(w,'OK')
+
