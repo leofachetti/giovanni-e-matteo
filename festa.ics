@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Giovanni e Matteo//Festa//PT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gemeos-20270130@leofachetti.github.io
+DTSTAMP:20261222T100000Z
+DTSTART:20270130T140000Z
+SUMMARY:1º aniversário de Giovanni e Matteo
+LOCATION:No Jardim da Vovó Caramelo — Rua Padre Arthur Somensi\, 72\, S
+ ão Paulo - SP
+DESCRIPTION:Como chegar: https://www.google.com/maps/search/?api=1&query=R
+ ua%20Padre%20Arthur%20Somensi%2C%2072%2C%20S%C3%A3o%20Paulo%20-%20SP\nIns
+ tagram: https://www.instagram.com/nojardimdavovocaramelo/
+URL:https://www.google.com/maps/search/?api=1&query=Rua%20Padre%20Arthur%2
+ 0Somensi%2C%2072%2C%20S%C3%A3o%20Paulo%20-%20SP
+END:VEVENT
+END:VCALENDAR

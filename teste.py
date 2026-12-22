@@ -30,6 +30,9 @@ with sync_playwright() as p:
   if w==390:t.screenshot(path='/tmp/m.png',full_page=True)
   assert t.evaluate('document.body.scrollWidth')<=w
   t.click('#enviar')
+  t.wait_for_selector('.opcoes a:first-child')
+  assert '20270130T140000Z' in t.locator('.opcoes a').first.get_attribute('href')
+  assert t.request.get('http://localhost:8091/festa.ics').ok
   t.click('#editar')
   t.click('#enviar')
   t.wait_for_selector('#editar')

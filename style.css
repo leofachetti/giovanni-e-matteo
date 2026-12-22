@@ -34,3 +34,15 @@ b{display:block;font-size:26px}
 small{color:#58627a}
 @media(min-width:550px){main{border-radius:26px;margin:24px 0}}
 @media(min-width:880px){main{width:min(94%,1060px);display:grid;grid-template-columns:1fr 1fr;align-items:center}section{width:100%;padding:34px}.arte{mask-image:none;align-self:start}}
+
+header{position:relative;align-self:start;container-type:inline-size}
+.local{position:absolute;left:26%;width:55.5%;top:84.4%;height:7.1%;display:grid;place-items:center;color:#102d50;background:linear-gradient(#fce5c2,#fff0d5,#ffe8c4);border-radius:18%;font:italic bold 4.15cqw Georgia,serif;white-space:nowrap;text-decoration:none}
+.agenda{border-block:1px solid #e8c799;padding:14px 0 8px;margin:16px 0 6px}
+.agenda h2{font:bold 21px Georgia,serif;margin:0 0 12px}
+.agenda a{color:inherit}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opcoes a{display:grid;align-items:center;min-height:48px;border-radius:13px;text-decoration:none;background:#123455;color:white;font-size:14px;font-weight:650;padding:6px}
+.opcoes a:hover{background:#204c77}
+.agenda p{font-size:13px;margin:10px 0 16px}
+.endereco,.instagram{display:block;font-size:14px;line-height:1.65;text-decoration:none}
+.instagram{padding:10px;text-decoration:underline}
