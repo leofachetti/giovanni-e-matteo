@@ -20,6 +20,12 @@ with sync_playwright() as p:
    else:r.fulfill(json=[dict(pessoas=data[-1]['pessoas'],data='2026-12-21')])
   t.route('**/rpc/*',respond)
   t.goto('http://localhost:8091/')
+  assert t.locator('.mapa button').count()==4
+  t.locator('.mapa button').last.click()
+  assert not t.is_visible('nav')
+  t.click('#voltar')
+  t.click('nav a:first-child')
+  assert t.url.endswith('/1-ano/')
   assert t.is_visible('form #evento') and t.locator('#evento .rotas a').count()==2
   assert not t.is_visible('.opcoes')
   t.fill('input:first-child','Maria')

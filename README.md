@@ -1,5 +1,9 @@
 # Giovanni & Matteo
 
+A raiz exibe a trilha ilustrada. Compartilhe https://leofachetti.github.io/giovanni-e-matteo/1-ano/ para receber confirmações. A lista fica em admin/?idade=1 e requer a chave do painel.
+
+Somente a primeira festa está ativa. As outras casas são ilustrativas. Antes de ativar outra festa, separar grupos por evento no Supabase e usar armazenamento local por evento.
+
 Site estático. Publique a raiz da main pelo GitHub Pages. O painel fica em admin/.
 Banco já configurado. banco.sql documenta a migração inicial e não deve ser reaplicado.
 Para obter a chave do painel no SQL Editor do projeto, rode:

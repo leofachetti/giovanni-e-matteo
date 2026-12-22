@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f1e3cb;color:#103f46;font-family:Georgia,serif}
+main{width:min(100%,510px);background:#fcf1dd;box-shadow:0 12px 50px #5e421c22}
+.mapa{position:relative;aspect-ratio:941/1292;overflow:hidden}
+img{display:block;width:100%;height:auto}
+button,a{cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.mapa button{position:absolute;border:0;background:none;width:30%;height:16%;border-radius:24%;transform:rotate(-6deg)}
+.mapa button:nth-of-type(1){top:23%;left:8%}
+.mapa button:nth-of-type(2){top:45%;left:48%}
+.mapa button:nth-of-type(3){top:63%;left:17%}
+.mapa button:nth-of-type(4){top:80%;left:48%;transform:rotate(4deg)}
+.mapa button[aria-pressed=true]{outline:3px dashed #b54321;outline-offset:4px}
+.mapa button:hover{background:#ffbd5122}
+:focus-visible,.mapa button:focus-visible{outline:3px solid #00558a;outline-offset:2px}
+section{position:sticky;bottom:0;background:#fff3df;border:2px solid #d78b56;outline:1px dashed #d78b56;outline-offset:-8px;border-radius:19px;text-align:center;padding:18px 15px max(18px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px #5c3b1712}
+h1{font-size:clamp(23px,7.1vw,33px);margin:0}
+p{margin:5px 0 13px;font-size:clamp(16px,4.6vw,22px)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[hidden]{display:none}
+a,#voltar{background:#064955;border:0;color:#fff9ea;min-height:46px;border-radius:13px;text-decoration:none;font:bold clamp(15px,4.2vw,21px) Georgia,serif;padding:6px}
+a{display:flex;align-items:center;justify-content:center;gap:6px}
+a+a{background:#b54424}
+svg{width:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#voltar{padding-inline:20px}
+@media(min-width:760px) and (min-height:580px){main{width:min(94vw,1060px);display:grid;grid-template-columns:54% 46%;align-items:center;border-radius:24px;overflow:hidden;margin:20px 0;background:#fff5e5}section{position:static;margin:0 6%;padding:30px 16px}a,h1{font-size:clamp(14px,1.75vw,20px)}h1{font-size:clamp(23px,2.75vw,32px)}}
+@media(max-height:480px){section{position:static}}
