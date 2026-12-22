@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox'])
- for w in [320,390,1366]:
+ for w in [320,360,390,1366]:
   t=b.new_page(viewport={'width':w,'height':850})
   t.set_default_timeout(2500)
   data=[]
@@ -34,6 +34,11 @@ with sync_playwright() as p:
   assert '20270130T140000Z/20270130T180000Z' in t.locator('.opcoes a').first.get_attribute('href')
   calendar=t.request.get(t.locator('.opcoes a').last.evaluate('a=>a.href'))
   assert calendar.ok and 'DTSTART:20270130T140000Z' in calendar.text() and 'DTEND:20270130T180000Z' in calendar.text()
+  assert t.inner_text('#total')=='3 convidados confirmados'
+  assert not t.is_visible('#resumo')
+  t.click('#total')
+  assert 'Menos de 1 ano' in t.inner_text('#resumo')
+  assert t.evaluate('document.body.scrollWidth')<=w
   t.click('#editar')
   t.click('#enviar')
   t.wait_for_selector('#editar')

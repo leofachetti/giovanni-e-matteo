@@ -36,13 +36,32 @@ small{color:#58627a}
 @media(min-width:880px){main{width:min(94%,1060px);display:grid;grid-template-columns:1fr 1fr;align-items:center}section{width:100%;padding:34px}.arte{mask-image:none;align-self:start}}
 
 header{position:relative;align-self:start;container-type:inline-size}
-.local{position:absolute;left:26%;width:55.5%;top:84.4%;height:7.1%;display:grid;place-items:center;color:#102d50;background:linear-gradient(#fce5c2,#fff0d5,#ffe8c4);border-radius:18%;font:italic bold 4.15cqw Georgia,serif;white-space:nowrap;text-decoration:none}
-.agenda{border-block:1px solid #e8c799;padding:14px 0 8px;margin:16px 0 6px}
-.agenda h2{font:bold 21px Georgia,serif;margin:0 0 12px}
-.agenda a{color:inherit}
-.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opcoes a{display:grid;align-items:center;min-height:48px;border-radius:13px;text-decoration:none;background:#123455;color:white;font-size:14px;font-weight:650;padding:6px}
-.opcoes a:hover{background:#204c77}
-.agenda p{font-size:13px;margin:10px 0 16px}
-.endereco,.instagram{display:block;font-size:14px;line-height:1.65;text-decoration:none}
-.instagram{padding:10px;text-decoration:underline}
+.local{position:absolute;left:26%;width:55.5%;top:84.4%;height:7.1%;display:flex;align-items:center;color:#102d50;background:linear-gradient(#fce5c2,#fff0d5,#ffe8c4);border-radius:18%;text-decoration:none}
+
+.local svg{width:100%;height:100%;fill:currentColor;font:italic bold 16px Georgia,serif}
+article:focus{outline:none}
+article{padding:8px 4px 0}
+.selo{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;background:#ffdf9b;border-radius:50%;color:#843908;box-shadow:0 0 0 4px #ffefcb}
+.selo svg{width:24px;height:24px;stroke-width:2.6}
+article h1{font-size:clamp(22px,6.45vw,30px);margin:14px 0 8px;text-wrap:balance}
+.quando{font-size:15px;line-height:1.6}
+.onde{border-radius:18px;background:#fffdf8;border:1px solid #ead5b2;padding:15px 12px 3px}
+.onde p{margin:4px auto 10px;color:#46576b}
+.rotas,.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rotas{border-top:1px solid #efdfc6}
+article a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;text-decoration:none;color:inherit;font-weight:650;font-size:clamp(13px,3.6vw,15px)}
+.rotas a:first-child{color:#a33c07}
+.rotas svg{flex-shrink:0}
+.agenda{display:flex;align-items:center;gap:12px;font:bold 19px Georgia,serif;margin:20px 0 12px}
+.agenda:before,.agenda:after{content:'';flex:1;border-top:1px solid #e4c699}
+.opcoes a{background:#13375b;color:#fff;border-radius:12px;padding:6px}
+article a:hover{text-decoration:underline}
+details{margin:20px auto 4px;border-block:1px solid #e4cfac}
+summary{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:650;cursor:pointer;padding:14px 6px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px}
+details[open] summary:after{transform:rotate(225deg);margin-top:7px}
+#resumo>div{display:flex;text-align:left;justify-content:space-between;gap:10px;padding:8px 6px;border-top:1px dotted #e4cfac;font-size:14px}
+#resumo span+span{flex-shrink:0;color:#536175}
+#editar{font-size:14px;font-weight:550}
+@media(min-width:880px){header{align-self:center}}

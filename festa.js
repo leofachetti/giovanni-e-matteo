@@ -23,9 +23,14 @@ function add({nome='',bebe=false,tipo=bebe?'crianca':'adulto',idade}={}){
 }
 function done(pessoas){
  form.hidden=true; ok.hidden=false;
+ $('details').open=false;
+ $('#total').textContent=pessoas.length===1?'1 convidado confirmado':pessoas.length+' convidados confirmados';
  $('#resumo').replaceChildren(...pessoas.map(p=>{
   const el=document.createElement('div');
-  el.textContent=p.nome+(p.tipo==='crianca'?' · '+(p.idade===0?'Menos de 1 ano':p.idade===1?'1 ano':p.idade+' anos'):p.bebe?' · 0 a 3 anos':'');
+  const name=document.createElement('span'), age=document.createElement('span');
+  name.textContent=p.nome;
+  age.textContent=p.tipo==='crianca'?(p.idade===0?'Menos de 1 ano':p.idade===1?'1 ano':p.idade+' anos'):p.bebe?'0 a 3 anos':p.tipo==='adulto'?'Adulto':'';
+  el.append(name,age);
   return el;
  }));
  ok.focus();
