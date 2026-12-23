@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 </section></main>
 
 <div id="lista" hidden>
- <a id="retorno" href="${raiz}"><span aria-hidden="true">←</span> Voltar à trilha</a>
+ <a id="retorno" href="${raiz}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>Voltar à trilha</span></a>
  <small>GIOVANNI &amp; MATTEO • 30 JAN 2027</small>
  <h1>Lista de presença</h1>
  <div class="estrela" aria-hidden="true">★</div>
